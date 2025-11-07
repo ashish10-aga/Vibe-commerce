@@ -1,0 +1,24 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Container } from '@mui/material';
+import Navbar from './components/Navbar';
+import Products from './components/Products';
+import Cart from './components/Cart';
+
+function App() {
+  return (
+    <Router>
+      <div className="App">
+        <Navbar />
+        <Container>
+          <Routes>
+            <Route exact path="/" element={<Products />} />
+            <Route path="/cart" element={<Cart />} />
+          </Routes>
+        </Container>
+      </div>
+    </Router>
+  );
+}
+
+export default App;

@@ -1,0 +1,69 @@
+import React, { useState, useEffect } from 'react';
+import { Grid, Card, CardContent, CardActions, CardMedia, Typography, Button } from '@material-ui/core';
+import { fetchProducts, addToCart } from '../api';
+
+const Products = () => {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  const loadProducts = async () => {
+    try {
+      const response = await fetchProducts();
+      setProducts(response.data);
+    } catch (error) {
+      console.error('Error loading products:', error);
+    }
+  };
+
+  const handleAddToCart = async (productId) => {
+    try {
+      await addToCart(productId, 1);
+      alert('Product added to cart!');
+    } catch (error) {
+      console.error('Error adding to cart:', error);
+      alert('Failed to add product to cart');
+    }
+  };
+
+  return (
+    <Grid container spacing={3}>
+      {products.map((product) => (
+        <Grid item xs={12} sm={6} md={4} key={product.id}>
+          <Card>
+            <CardMedia
+              component="img"
+              height="200"
+              image={`/images/${product.image}`}
+              alt={product.name}
+            />
+            <CardContent>
+              <Typography gutterBottom variant="h5" component="h2">
+                {product.name}
+              </Typography>
+              <Typography variant="body2" color="textSecondary" component="p">
+                {product.description}
+              </Typography>
+              <Typography variant="h6">
+                ${product.price.toFixed(2)}
+              </Typography>
+            </CardContent>
+            <CardActions>
+              <Button 
+                size="small" 
+                color="primary"
+                onClick={() => handleAddToCart(product.id)}
+              >
+                Add to Cart
+              </Button>
+            </CardActions>
+          </Card>
+        </Grid>
+      ))}
+    </Grid>
+  );
+};
+
+export default Products;
